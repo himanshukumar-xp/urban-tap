@@ -4,7 +4,9 @@ import express, { type NextFunction, type Request, type Response } from "express
 
 dotenv.config();
 
+import adminRoutes from "./routes/admin";
 import authRoutes from "./routes/auth";
+import bookingRoutes from "./routes/bookings";
 import serviceRoutes from "./routes/services";
 
 export const app = express();
@@ -21,6 +23,8 @@ app.get("/health", healthHandler);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/services", serviceRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ error: "Not found" });
