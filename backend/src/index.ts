@@ -1,23 +1,14 @@
-import cors from "cors";
 import dotenv from "dotenv";
-import express from "express";
 
 dotenv.config();
 
-const app = express();
+import app from "./app";
 
-app.use(cors());
-app.use(express.json());
-
-app.get("/health", (_req, res) => {
-  res.json({ status: "ok" });
-});
-
-const port = Number(process.env.PORT ?? 4000);
+const port = Number(process.env.PORT) || 4000;
 
 if (require.main === module) {
-  app.listen(port, () => {
-    console.log(`Backend listening on http://localhost:${port}`);
+  app.listen(port, "0.0.0.0", () => {
+    console.log(`Server listening on http://0.0.0.0:${port}`);
   });
 }
 
