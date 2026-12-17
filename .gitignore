@@ -22,3 +22,25 @@ phases/
 credentials.json
 service-account.json
 *service-account*.json
+
+# --- Generated / build artifacts (not source, never commit) ---
+*.tsbuildinfo
+next-env.d.ts
+expo-env.d.ts
+coverage/
+.turbo/
+.vercel/
+
+# --- Local databases & temp/backup files ---
+*.db
+*.sqlite
+*.sqlite3
+*.tmp
+*.bak
+*~
+
+# --- OS & editor files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
