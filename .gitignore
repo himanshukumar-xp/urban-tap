@@ -1,8 +1,24 @@
 node_modules/
-.env
-.env.local
 dist/
 .next/
 .expo/
 *.log
 phases/
+
+# --- Secrets & local env files: NEVER commit ---
+# (patterns without a slash match in EVERY directory: backend/, admin/, mobile/, ...)
+.env
+.env.*
+!.env.example
+.env.local
+.env.keys
+*.pem
+*.key
+*.p12
+*.p8
+*.jks
+*.keystore
+*.mobileprovision
+credentials.json
+service-account.json
+*service-account*.json
