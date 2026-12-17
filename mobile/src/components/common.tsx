@@ -85,7 +85,7 @@ export function WarningBanner({ message }: { message: string }) {
   );
 }
 
-export function EmptyState({ title, message, icon = "inbox-outline" }: { title: string; message?: string; icon?: keyof typeof Ionicons.glyphMap }) {
+export function EmptyState({ title, message, icon = "file-tray-outline" }: { title: string; message?: string; icon?: keyof typeof Ionicons.glyphMap }) {
   return (
     <View style={styles.emptyWrap}>
       <View style={styles.emptyIconWrap}>
